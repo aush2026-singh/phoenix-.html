@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Coding Club</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            padding: 28px;
+            text-align: center;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px #243b7a25;
+        }
+
+        h1 {
+            color: #334cc2;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            color: #176b60;
+            background: #dff8f2;
+            border-radius: 20px;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: #405bd5;
+            cursor: pointer;
+        }
+
+        #message {
+            color: #176b60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="tag">Open to First-Year Students</span>
+        <h1>Join the Coding Club 💻</h1>
+        <p>Learn HTML, CSS, and programming with friendly student mentors.</p>
+        <p><strong>Every Wednesday · 3:00 PM · Computer Lab</strong></p>
+
+        <button onclick="joinClub()">Join the Club</button>
+        <p id="message"></p>
+    </main>
+
+    <script>
+        function joinClub() {
+            document.getElementById("message").textContent =
+                "Great! Ask the club coordinator how to sign up.";
+        }
+    </script>
+</body>
+</html>
