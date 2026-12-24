@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus TechFest 2026</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #f4f6ff;
+            background: #101426;
+        }
+
+        header {
+            padding: 18px 8%;
+            background: #171d35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #71e6d1;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 18px;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 70px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #252d59, #553d86);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #d7dcf3;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            color: #101426;
+            background: #71e6d1;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .content {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 20px;
+            background: #1a213a;
+            border: 1px solid #303a5e;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #71e6d1;
+        }
+
+        form {
+            margin-top: 35px;
+            padding: 22px;
+            background: #1a213a;
+            border-radius: 12px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            margin: 8px 0 16px;
+            padding: 11px;
+            border: 1px solid #465174;
+            border-radius: 6px;
+            color: white;
+            background: #101426;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 6px;
+            color: #101426;
+            background: #71e6d1;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            padding: 18px;
+            text-align: center;
+            color: #aeb6d0;
+            background: #171d35;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>Campus TechFest</h2>
+
+        <nav>
+            <a href="#events">Events</a>
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Build. Create. Compete.</h1>
+            <p>Join students for a day of technology, ideas, and innovation.</p>
+            <p id="countdown">Loading event countdown...</p>
+            <a class="button" href="#register">Save Your Spot</a>
+        </section>
+
+        <section class="content" id="events">
+            <h2>Featured Events</h2>
+
+            <div class="events">
+                <article class="card">
+                    <h3>Code Sprint</h3>
+                    <p>Solve programming challenges with your team.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Robo Race</h3>
+                    <p>Put your robot design and control skills to the test.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Project Showcase</h3>
+                    <p>Present a creative idea or working prototype.</p>
+                </article>
+            </div>
+
+            <form id="register">
+                <h2>Register for TechFest</h2>
+
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="email">College email</label>
+                <input id="email" name="email" type="email" required>
+
+                <label for="event">Choose an event</label>
+                <select id="event" name="event" required>
+                    <option value="">Select an event</option>
+                    <option>Code Sprint</option>
+                    <option>Robo Race</option>
+                    <option>Project Showcase</option>
+                </select>
+
+                <button type="submit">Submit Registration</button>
+                <p id="message"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Campus TechFest 2026 · Organized by the Student Council</p>
+    </footer>
+
+    <script>
+        const eventDate = new Date("December 31, 2026 09:00:00").getTime();
+        const countdown = document.getElementById("countdown");
+
+        function updateCountdown() {
+            const remaining = eventDate - Date.now();
+
+            if (remaining <= 0) {
+                countdown.textContent = "The event is happening now!";
+                return;
+            }
+
+            const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+                (remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+            );
+
+            countdown.textContent = `${days} days and ${hours} hours to go`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60_000);
+
+        document.querySelector("form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            document.getElementById("message").textContent =
+                `Thanks, ${name}! Your demo registration is complete.`;
+
+            this.reset();
+        });
+    </script>
+</body>
+</html>
