@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Book Fair</title>
+</head>
+<body>
+    <h1>📚 College Book Fair</h1>
+    <p>Find textbooks, novels, and study guides at student-friendly prices.</p>
+    <ul>
+        <li>Date: 15 April</li>
+        <li>Time: 10:00 AM–4:00 PM</li>
+        <li>Place: College Library</li>
+    </ul>
+    <a href="mailto:books@example.com">Ask for details</a>
+</body>
+</html>
+  
